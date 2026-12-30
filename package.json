@@ -1,0 +1,4 @@
+{"name":"gau-tantra-farm","private":true,"type":"module",
+"scripts":{"dev":"vite","build":"tsc --noEmit && vite build"},
+"dependencies":{"@supabase/supabase-js":"^2","react":"^18","react-dom":"^18"},
+"devDependencies":{"@types/react":"^18","@types/react-dom":"^18","typescript":"^5","vite":"^6"}}

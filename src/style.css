@@ -1,0 +1,628 @@
+:root{--forest:#1f4d32;--soil:#6b4428;--cream:#f6f0df;--white:#fdfcf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:#27251f;font:1.05rem/1.6 Mukta,sans-serif}
+h1,h2,h3{font-family:Fraunces,serif;color:var(--forest);line-height:1.1}h1{font-size:clamp(2.6rem,8vw,5.5rem);max-width:12ch;margin:0}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:.5rem 5vw}
+header img{height:76px}nav{display:flex;gap:1.5rem}a{color:var(--forest)}
+section{padding:3rem 5vw}.hero{background:var(--cream);padding-block:6rem;border-bottom:18px solid var(--soil)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+article{border-top:3px solid var(--soil)}article img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.price{font-weight:600;font-size:1.3rem}
+button,.button{font:inherit;background:var(--forest);color:var(--white);border:0;border-radius:4px;padding:.6rem 1.2rem;cursor:pointer;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:default}
+input{font:inherit;padding:.6rem;border:1px solid var(--soil);border-radius:4px;min-width:0}
+form{display:grid;gap:.7rem;max-width:26rem}.row{display:flex;flex-wrap:wrap;gap:1rem;margin:.5rem 0}.row input{width:5rem}
+.msg{position:sticky;top:0;margin:0;padding:1rem 5vw;background:var(--cream);display:flex;justify-content:space-between;gap:1rem}
+footer{background:var(--forest);color:var(--cream);padding:2rem 5vw}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav{flex-wrap:wrap}h1{margin-bottom:1rem}section h1{font-size:clamp(2.2rem,6vw,4rem)}.photo{width:min(100%,36rem)}
+.admin{display:flex;flex-wrap:wrap}.admin aside{background:var(--cream);padding:2rem;display:flex;flex-direction:column;gap:.8rem;text-transform:capitalize}.admin>section{flex:1;min-width:280px}
+label{display:grid;text-transform:capitalize}select{font:inherit}
+
+/* Gau Tantra editorial content additions */
+.eyebrow{font:700 .76rem/1.4 system-ui,sans-serif;letter-spacing:.18em;color:#8b633d;text-transform:uppercase;margin:0 0 1rem}
+.hero{min-height:68vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(90deg,rgba(14,39,25,.86),rgba(14,39,25,.28)),url('/images/gau-tantra-herd.webp') center/cover no-repeat;color:#fff;padding:clamp(4rem,10vw,9rem) 8vw}
+.hero h1,.hero h2{color:#fff;max-width:10ch;text-shadow:0 3px 22px #10291e66}
+.hero-copy{max-width:42rem;font-size:clamp(1.1rem,2vw,1.35rem);color:#f8f5e9}
+.hero .eyebrow{color:#e2c88d}
+.hero .text-link{color:#fff;padding:.65rem 1rem}
+.intro-copy{max-width:900px;margin:auto;text-align:center;padding-block:5rem}
+.intro-copy h2,.product-intro h2,.farm-feature h2{font-size:clamp(2rem,4vw,3.5rem);max-width:18ch;margin:.4rem auto 1rem}
+.intro-copy p:not(.eyebrow),.section-copy{max-width:760px;margin:1rem auto;color:#5d5a50}
+.farm-feature{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:center;background:#f1ecdf}
+.farm-feature img{width:100%;height:100%;max-height:540px;object-fit:cover;border-radius:18px;box-shadow:0 24px 60px #172b1d24}
+.farm-feature h2{margin-left:0}
+.product-intro{text-align:center;padding-bottom:1rem}
+.story-page{max-width:1100px;margin:auto}
+.story-page>h1{max-width:15ch;margin-bottom:2rem}
+.story-page>h2{margin-top:2.5rem;font-size:clamp(1.8rem,3vw,2.5rem)}
+.story-page>p:not(.eyebrow){max-width:850px;color:#514f47;font-size:1.08rem}
+.story-hero{width:100%;max-height:680px;object-fit:cover;border-radius:20px;box-shadow:0 24px 60px #172b1d24}
+.story-callout,.contact-card{margin-top:3rem;padding:clamp(1.5rem,4vw,3rem);background:#f1ecdf;border-radius:18px;border:1px solid #e3dac8}
+.story-callout h2{margin-top:0}
+.contact-card{max-width:760px}
+.contact-card p{line-height:1.8}
+footer{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:2rem}
+footer h2{color:#f7f3e9;margin-top:0}
+footer a{color:#f7f3e9}
+footer small{grid-column:1/-1;border-top:1px solid #ffffff38;padding-top:1rem}
+@media(max-width:700px){.farm-feature{grid-template-columns:1fr}.hero{min-height:65vh}footer{grid-template-columns:1fr;gap:1rem}footer small{grid-column:auto}header{gap:.5rem}nav{gap:.7rem;font-size:.9rem}}
+
+/* Product catalogue: pack selector and clear MRP presentation */
+.product-card{overflow:hidden;border:1px solid #e5dfd2;border-radius:20px;background:#fffdf8;box-shadow:0 12px 34px #1b382015;transition:transform .28s ease,box-shadow .28s ease}
+.product-card:hover{transform:translateY(-7px);box-shadow:0 22px 48px #1b38202b}
+.product-card>a{display:block;overflow:hidden}
+.product-card>a img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.product-card:hover>a img{transform:scale(1.045)}
+.product-card-body{padding:1.35rem}
+.product-card-body h3{font-size:1.65rem;margin:.25rem 0}
+.product-card-body>p:not(.eyebrow){color:#615e53;min-height:3.2em}
+.variant-label{display:grid;gap:.45rem;font-size:.9rem;font-weight:650;margin:1rem 0}
+.variant-label select{width:100%;background:#fffdf8;border:1px solid #cfc5b2;border-radius:9px;padding:.8rem;font:inherit}
+.product-price-row{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e8e1d5;padding:1rem 0;margin:.5rem 0}
+.product-price-row span{color:#726d60;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem}
+.product-price-row strong{font:700 1.6rem Fraunces,serif;color:var(--forest)}
+.product-card-body button{width:100%;border-radius:999px;padding:.85rem 1rem}
+.product-card-body small{display:block;margin-top:.8rem;color:#777264;font-size:.75rem}
+.product-detail-image{width:min(100%,42rem);max-height:520px;object-fit:cover;border-radius:18px;display:block;margin:1.5rem 0}
+.contribution-strip{background:linear-gradient(115deg,#173d2b,#294f35);color:#f8f3e8;border-radius:24px;margin:2rem 5vw;padding:clamp(2rem,6vw,5rem);box-shadow:0 22px 50px #173d2b28}
+.contribution-strip h2{color:#fff8e9;font-size:clamp(2rem,4vw,3.4rem);max-width:15ch}
+.contribution-strip p:not(.eyebrow){max-width:650px;color:#e4e8db}
+.contribution-strip .eyebrow{color:#d5bd83}
+.contribution-page .contribution-note{font-size:.9rem;color:#766f61;margin-top:2rem}
+@media(prefers-reduced-motion:reduce){.product-card,.product-card>a img{transition:none}.product-card:hover{transform:none}}
+
+/* Full-viewport hero and product variant selector */
+.hero{min-height:calc(100svh - 90px);height:calc(100svh - 90px);background-position:center;background-size:cover;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,35,21,.62),transparent 78%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:2rem}
+.catalog-card{overflow:hidden;border:1px solid #e8e1d3;border-radius:20px;background:#fff;box-shadow:0 14px 38px #233d2b12;transition:transform .28s ease,box-shadow .28s ease}
+.catalog-card:hover{transform:translateY(-7px);box-shadow:0 24px 52px #233d2b20}
+.catalog-card>img{width:100%;height:245px;object-fit:cover}
+.catalog-card-body{padding:1.5rem}
+.catalog-card h3{font-size:1.7rem;margin:.2rem 0 .6rem}
+.catalog-card-body>p:not(.eyebrow){color:#5e5a50;min-height:3.2rem}
+.variant-label{display:grid;gap:.45rem;margin:1.2rem 0 .6rem;font-weight:650}
+.variant-label select{width:100%;border:1px solid #d6cbb8;border-radius:9px;padding:.75rem;background:#faf8f2;color:#26372b}
+.price-line{display:flex;justify-content:space-between;align-items:center;margin:1rem 0;color:#686154}
+.price-line strong{font-size:1.45rem;color:var(--forest)}
+.catalog-card button{width:100%;border-radius:9px;padding:.85rem}
+.availability-note{background:#f5f1e7;padding:.8rem;border-radius:8px}
+@media(max-width:900px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.catalog-grid{grid-template-columns:1fr}.hero{height:calc(100svh - 110px);min-height:620px;background-position:58% center}.catalog-card>img{height:220px}}
+@media(prefers-reduced-motion:reduce){.catalog-card{transition:none}.catalog-card:hover{transform:none}}
+
+/* Gau Tantra Farm — centered glass account experience */
+.account-screen{
+  position:relative;isolation:isolate;display:grid;place-items:center;
+  min-height:calc(100svh - 92px);padding:clamp(1.25rem,4vw,3.5rem) 1rem;
+  margin:0;overflow:hidden;background:#203d28 url('/images/account-farm-background.webp') center/cover no-repeat;
+}
+.account-screen::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(10,28,16,.34),rgba(10,28,16,.12) 48%,rgba(10,28,16,.3)),linear-gradient(0deg,rgba(9,29,16,.22),transparent 55%)}
+.account-panel{
+  width:min(100%,550px);padding:clamp(1.5rem,4vw,2.8rem);border:1px solid rgba(255,255,255,.76);
+  border-radius:30px;background:linear-gradient(145deg,rgba(255,255,246,.91),rgba(247,246,225,.82));
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:0 30px 90px rgba(8,28,14,.34),inset 0 1px 0 rgba(255,255,255,.9);
+  transform:perspective(1100px) rotateX(1deg);animation:account-card-in .65s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes account-card-in{from{opacity:0;transform:perspective(1100px) translateY(22px) rotateX(4deg)}to{opacity:1;transform:perspective(1100px) translateY(0) rotateX(1deg)}}
+.account-brand{text-align:center}.account-brand img{display:block;width:clamp(100px,20vw,142px);height:auto;max-height:105px;object-fit:contain;margin:0 auto .55rem;filter:drop-shadow(0 7px 8px rgba(36,54,22,.13))}
+.account-brand .eyebrow{margin:.2rem 0;color:#55733a;font-size:.7rem;letter-spacing:.19em;font-weight:800}
+.account-panel>h2{text-align:center;color:#173d25;font-family:Fraunces,Georgia,serif;font-size:clamp(1.65rem,4vw,2.2rem);margin:.6rem 0 .35rem}
+.account-intro{text-align:center;max-width:390px;margin:0 auto 1.5rem;color:#59624f;line-height:1.55;font-size:.94rem}
+.account-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;padding:.3rem;border:1px solid rgba(61,91,43,.15);border-radius:999px;background:rgba(255,255,255,.64);box-shadow:inset 0 1px 4px rgba(30,55,25,.08);margin:0 0 1.25rem}
+.account-tabs button{border:0;border-radius:999px;background:transparent;color:#26472b;padding:.85rem .6rem;font-weight:750;box-shadow:none}
+.account-tabs button.active{color:#fff;background:linear-gradient(135deg,#397c1e,#145023);box-shadow:0 7px 18px rgba(25,86,27,.25)}
+.account-form{display:grid;gap:.55rem}.account-form label{font-size:.82rem;font-weight:700;color:#35523a;margin:.25rem 0 0 .2rem}
+.account-form input{width:100%;box-sizing:border-box;border:1px solid rgba(62,83,51,.17);border-radius:999px;background:rgba(255,255,255,.88);padding:.95rem 1.15rem;color:#26372b;font:inherit;outline:none;box-shadow:0 5px 15px rgba(35,54,28,.07);transition:border-color .2s,box-shadow .2s,transform .2s}
+.account-form input:focus{border-color:#5d963e;box-shadow:0 0 0 4px rgba(93,150,62,.13),0 8px 18px rgba(35,54,28,.09);transform:translateY(-1px)}
+.account-primary{width:100%;margin-top:.75rem;border:0;border-radius:999px!important;padding:1rem 1.2rem!important;color:#fff!important;font-weight:800!important;background:linear-gradient(135deg,#4b9a1e,#075020)!important;box-shadow:0 10px 22px rgba(20,80,32,.25)!important;transition:transform .2s,box-shadow .2s,filter .2s}
+.account-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 15px 27px rgba(20,80,32,.3)!important;filter:brightness(1.06)}
+.account-primary:disabled{opacity:.65;cursor:wait}
+.account-switch-copy{text-align:center;color:#59624f;font-size:.88rem;margin:1rem 0 .3rem}.account-switch-copy button{border:0;background:transparent;color:#1d642b;text-decoration:underline;font-weight:800;padding:.2rem .35rem;box-shadow:none}
+.account-benefits{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1.4rem;padding-top:1.15rem;border-top:1px solid rgba(55,82,43,.16)}
+.account-benefits>div{display:grid;justify-items:center;gap:.25rem;color:#285c2d;text-align:center}.account-benefits>div+div{border-left:1px solid rgba(55,82,43,.14)}.account-benefits span{font-size:1.5rem;line-height:1.2}.account-benefits small{font-weight:700;line-height:1.3;color:#3e563d}
+.account-message{margin:.8rem 0 0;padding:.7rem .9rem;border-radius:12px;background:rgba(255,255,255,.78);color:#244c2c;font-size:.88rem;overflow-wrap:anywhere}
+.account-signed-in{display:grid;gap:.8rem}.account-signed-in>p{text-align:center}.account-secondary-link{display:block;text-align:center;color:#205c2c;font-weight:700}.account-signed-in h3{margin:1rem 0 .2rem;color:#20452a}.account-order-row{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-top:1px solid rgba(55,82,43,.15)}.account-order-row span{font-size:.85rem;color:#59624f;text-align:right}
+@media(max-width:700px){.account-screen{min-height:calc(100svh - 110px);padding:1.1rem .75rem;background-position:35% center}.account-panel{padding:1.35rem 1.1rem;border-radius:24px}.account-form input{padding:.85rem 1rem}.account-order-row{flex-direction:column;gap:.25rem}.account-order-row span{text-align:left}}
+@media(prefers-reduced-motion:reduce){.account-panel{animation:none;transform:none}.account-form input,.account-primary{transition:none}}
+
+.add-cart-btn {
+  width: 100%;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #286344, #17472f);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #103923, 0 8px 18px rgba(20, 65, 42, 0.2);
+  transition: transform 180ms ease, box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.add-cart-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 0 #103923, 0 12px 22px rgba(20, 65, 42, 0.25);
+}
+
+.add-cart-btn:active:not(:disabled) {
+  transform: translateY(4px) scale(0.97);
+  box-shadow: 0 1px 0 #103923, 0 3px 8px rgba(20, 65, 42, 0.2);
+}
+
+.add-cart-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Top navigation improvements */
+header nav a {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 10px 12px;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+header nav a:hover {
+  color: #b68a42;
+  transform: translateY(-2px);
+}
+
+/* =====================================================
+   GAU TANTRA FARM — PREMIUM INTERACTION & MOTION LAYER
+   ===================================================== */
+
+/* 1. Custom desktop cursor: a soft gold ring with a glow. */
+@media (hover: hover) and (pointer: fine) {
+  .custom-cursor {
+    position: fixed;
+    z-index: 100000;
+    width: 27px;
+    height: 27px;
+    border: 1.5px solid #c9a45c;
+    border-radius: 50%;
+    background: rgba(201, 164, 92, .10);
+    box-shadow: 0 0 13px rgba(201, 164, 92, .34), inset 0 0 8px rgba(201, 164, 92, .12);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    transition: opacity .18s ease, width .2s ease, height .2s ease, background .2s ease, border-color .2s ease;
+    will-change: left, top;
+  }
+  .custom-cursor.is-visible { opacity: 1; }
+  .custom-cursor.is-interactive { width: 42px; height: 42px; border-color: #e2c47e; background: rgba(201, 164, 92, .08); }
+  .custom-cursor.is-pressed { width: 19px; height: 19px; background: rgba(201, 164, 92, .34); }
+}
+@media (hover: none), (pointer: coarse) { .custom-cursor { display: none; } }
+
+/* 2. Real pointer-driven 3D tilt on product cards. */
+.catalog-card {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .22s ease, box-shadow .3s ease;
+}
+.catalog-card:hover {
+  box-shadow: 0 22px 48px rgba(25, 57, 38, .16), 0 5px 14px rgba(25, 57, 38, .08);
+}
+.catalog-card .catalog-card-body { transform: translateZ(12px); }
+.catalog-card > img { transition: transform .55s cubic-bezier(.2,.7,.2,1), filter .4s ease; }
+.catalog-card:hover > img { transform: scale(1.045); filter: saturate(1.06); }
+
+/* 3. Consistent tactile buttons and links. */
+button, a.button, .account-primary {
+  -webkit-tap-highlight-color: transparent;
+  transform: translateZ(0);
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, background-color .2s ease;
+}
+button:hover:not(:disabled), a.button:hover { transform: translateY(-2px); }
+button:active:not(:disabled), a.button:active { transform: translateY(2px) scale(.975); }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 3px solid rgba(190, 151, 72, .55);
+  outline-offset: 3px;
+}
+.add-cart-btn { position: relative; overflow: hidden; isolation: isolate; }
+.add-cart-btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -80%;
+  left: -55%;
+  width: 35%;
+  height: 260%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+  transform: rotate(25deg);
+  transition: left .65s ease;
+}
+.add-cart-btn:hover::before { left: 130%; }
+
+/* 4. Scroll reveal, with staggered product cards. */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.2,.7,.2,1);
+}
+.reveal-on-scroll.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
+.catalog-card.reveal-on-scroll:nth-child(2) { transition-delay: .08s; }
+.catalog-card.reveal-on-scroll:nth-child(3) { transition-delay: .16s; }
+
+/* 5. Small cart confirmation message. */
+.msg { animation: gt-message-in .35s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes gt-message-in {
+  from { opacity: 0; transform: translateY(-10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 6. Smooth route entrance and anchor movement. */
+html { scroll-behavior: smooth; }
+main#top { animation: gt-page-in .38s ease both; }
+@keyframes gt-page-in {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+header nav a { position: relative; }
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 3px;
+  height: 2px;
+  background: #bd9952;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .28s ease;
+}
+header nav a:hover::after { transform: scaleX(1); }
+
+/* Reduced motion and touch-device safeguards. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .reveal-on-scroll { opacity: 1; transform: none; }
+}
+@media (max-width: 700px) {
+  .catalog-card { transform: none !important; }
+  .catalog-card .catalog-card-body { transform: none; }
+}
+
+
+/* ==========================================
+   GAU TANTRA FARM - WHATSAPP ENQUIRIES & BOOKINGS
+========================================== */
+
+.whatsapp-book-btn,
+.whatsapp-cart-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 13px 18px;
+  border: 1px solid #1f8f54;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #25a45e, #128348);
+  color: #fff !important;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #0c6034, 0 9px 18px rgba(18, 131, 72, .18);
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+
+.whatsapp-book-btn:hover,
+.whatsapp-cart-btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 0 #0c6034, 0 13px 22px rgba(18, 131, 72, .24);
+}
+
+.whatsapp-book-btn:active,
+.whatsapp-cart-btn:active {
+  transform: translateY(3px) scale(.98);
+  box-shadow: 0 1px 0 #0c6034, 0 3px 8px rgba(18, 131, 72, .18);
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9990;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 17px 12px 13px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 999px;
+  background: linear-gradient(145deg, #28bd68, #128348);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 700;
+  box-shadow: 0 8px 25px rgba(13, 100, 53, .3), inset 0 1px 0 rgba(255,255,255,.25);
+  transition: transform .25s ease, box-shadow .25s ease;
+  animation: whatsapp-float-in .55s ease both;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-5px) scale(1.035);
+  box-shadow: 0 14px 32px rgba(13, 100, 53, .38), inset 0 1px 0 rgba(255,255,255,.3);
+}
+
+.whatsapp-float:active {
+  transform: translateY(1px) scale(.97);
+}
+
+.whatsapp-float-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.18);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.whatsapp-float-label {
+  font-size: 14px;
+  letter-spacing: .1px;
+}
+
+@keyframes whatsapp-float-in {
+  from { opacity: 0; transform: translateY(18px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+    padding: 10px 13px 10px 10px;
+  }
+  .whatsapp-float-label { font-size: 13px; }
+  .whatsapp-float-icon { width: 30px; height: 30px; }
+}
+
+
+/* Fixed top navigation bar */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10000;
+  width: 100%;
+  background: rgba(250, 248, 239, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 5px 20px rgba(20, 55, 35, 0.10);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Keep navigation links visible */
+header nav {
+  position: relative;
+  z-index: 10001;
+}
+
+/* Prevent content from hiding under the header */
+html {
+  scroll-padding-top: 100px;
+}
+
+
+/* Home page — short invitation to visit and support the farm */
+.home-contribution {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(190px, .55fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.6rem);
+  margin: 2rem 5vw 5rem;
+  padding: clamp(1.6rem, 4vw, 3.2rem);
+  border: 1px solid #e3dac8;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #f3efe3, #fbfaf5 70%);
+  box-shadow: 0 18px 48px rgba(23, 61, 43, .08);
+}
+.home-contribution-mark {
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  background: #1f4d32;
+  color: #f0d99f;
+  font: 2.4rem/1 Georgia, serif;
+  box-shadow: 0 10px 22px rgba(31, 77, 50, .2);
+}
+.home-contribution-copy .eyebrow { margin-bottom: .5rem; }
+.home-contribution-copy h2 {
+  max-width: 22ch;
+  margin: 0 0 .7rem;
+  font-size: clamp(1.8rem, 3.2vw, 2.7rem);
+}
+.home-contribution-copy > p:not(.eyebrow) {
+  max-width: 720px;
+  margin: 0 0 1rem;
+  color: #5d5a50;
+}
+.home-contribution-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: #1f4d32;
+  font-weight: 800;
+  text-decoration: none;
+}
+.home-contribution-link span { transition: transform .2s ease; }
+.home-contribution-link:hover span { transform: translateX(5px); }
+.home-contribution-note {
+  display: grid;
+  gap: .2rem;
+  padding: 1.2rem 1.35rem;
+  border-radius: 16px;
+  background: #1f4d32;
+  color: #fdfcf8;
+}
+.home-contribution-note > span:not(.home-contribution-divider) {
+  color: #d9c38d;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.home-contribution-note strong {
+  color: #fffaf0;
+  font: 700 1.65rem Fraunces, Georgia, serif;
+}
+.home-contribution-note small { color: #e1e7dc; font-size: .8rem; }
+.home-contribution-divider { height: 1px; margin: .55rem 0; background: rgba(255,255,255,.2); }
+@media (max-width: 850px) {
+  .home-contribution { grid-template-columns: auto minmax(0, 1fr); }
+  .home-contribution-note { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; }
+  .home-contribution-note .home-contribution-divider { grid-column: 1 / -1; }
+  .home-contribution-note small { text-align: right; }
+}
+@media (max-width: 560px) {
+  .home-contribution { grid-template-columns: 1fr; margin: 1rem 5vw 3rem; padding: 1.4rem; border-radius: 18px; }
+  .home-contribution-mark { width: 50px; height: 50px; border-radius: 15px; font-size: 2rem; }
+  .home-contribution-note { grid-template-columns: 1fr; }
+  .home-contribution-note small { text-align: left; }
+  .home-contribution-note .home-contribution-divider { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-contribution-link span { transition: none; }
+}
+
+
+
+/* ONLINE UPI CONTRIBUTION */
+.contribution-payment {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(270px, .75fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border: 1px solid #ded7c6;
+  border-radius: 24px;
+  background: #f5f1e7;
+}
+.contribution-payment-copy h2 { max-width: 17ch; margin: .25rem 0 .8rem; font-size: clamp(2rem, 4vw, 3.1rem); }
+.contribution-payment-copy > p:not(.eyebrow) { max-width: 650px; color: #625e53; }
+.contribution-upi-id { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; margin: 1.4rem 0; padding: .9rem 1rem; border: 1px solid #ddd4c1; border-radius: 12px; background: #fffdf8; }
+.contribution-upi-id span { color: #777061; font-size: .82rem; }
+.contribution-upi-id strong { color: #214c32; font-size: 1.02rem; letter-spacing: .02em; }
+.contribution-upi-id button { margin-left: auto; padding: .5rem .8rem; border: 1px solid #cfc5ae; border-radius: 999px; background: #f4f0e5; color: #214c32; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+.contribution-upi-id button:hover { background: #e9e2d1; }
+.contribution-pay-button { display: inline-flex; align-items: center; justify-content: center; padding: .9rem 1.4rem; border-radius: 999px; background: #214c32; color: #fffdf5 !important; font-weight: 750; text-decoration: none; }
+.contribution-pay-button:hover { background: #173d2b; }
+.contribution-payment-note { margin-top: 1rem; font-size: .88rem; }
+.contribution-qr-panel { display: flex; flex-direction: column; align-items: center; gap: .55rem; padding: 1.1rem; border: 1px solid #e5dece; border-radius: 18px; background: #fffdf8; text-align: center; box-shadow: 0 12px 32px rgba(28,54,35,.07); }
+.contribution-qr-panel img { display: block; width: min(100%, 330px); height: auto; border-radius: 10px; }
+.contribution-qr-panel > strong { color: #214c32; font-size: 1.1rem; letter-spacing: .12em; }
+.contribution-qr-panel > span { color: #686254; font-size: .88rem; }
+.contribution-qr-panel .contribution-qr-apps { color: #8a7444; font-size: .78rem; font-weight: 700; }
+@media (max-width: 720px) { .contribution-payment { grid-template-columns: 1fr; } .contribution-qr-panel { max-width: 430px; width: 100%; margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .contribution-pay-button, .contribution-upi-id button { transition: none; } }
+/* Contribution cards - 1 row, 3 columns */
+
+.contribution-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  align-items: stretch;
+}
+
+.contribution-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 28px 24px;
+  border: 1px solid #e5dfd2;
+  border-radius: 16px;
+  background: #fffdf8;
+  box-shadow: 0 10px 30px rgba(27, 56, 32, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contribution-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px rgba(27, 56, 32, 0.12);
+}
+
+.contribution-card h3 {
+  font-size: 1.6rem;
+  color: #243e2b;
+  margin: 12px 0;
+}
+
+.contribution-card > p:not(.eyebrow) {
+  color: #625f54;
+  line-height: 1.7;
+}
+
+.contribution-prices {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.contribution-prices > div,
+.contribution-amount {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  background: #f3f2e9;
+  border-radius: 10px;
+}
+
+.contribution-prices span,
+.contribution-amount span {
+  color: #777264;
+  font-size: 0.9rem;
+}
+
+.contribution-prices strong,
+.contribution-amount strong {
+  color: #294b32;
+  font-size: 1.4rem;
+}
+
+.contribution-card-link {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 20px;
+  color: #315b3c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contribution-card-link:hover {
+  color: #a47b36;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .contribution-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .contribution-options {
+    grid-template-columns: 1fr;
+  }
+}
